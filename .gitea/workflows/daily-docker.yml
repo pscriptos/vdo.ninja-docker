@@ -70,48 +70,30 @@ jobs:
           username: ${{ secrets.REGISTRY_USER }}
           password: ${{ secrets.REGISTRY_TOKEN }}
 
-      - name: Debug - Docker & Registry Info
-        if: steps.check.outputs.should_build == 'true'
-        run: |
-          echo "=== Docker Version ==="
-          docker version
-          echo ""
-          echo "=== Docker Info ==="
-          docker info --format '{{.ServerVersion}} / Driver: {{.Driver}}'
-          echo ""
-          echo "=== Buildx Version ==="
-          docker buildx version 2>/dev/null || echo "Buildx nicht verfügbar"
-          echo ""
-          echo "=== Image Tags ==="
-          echo "Latest: ${{ steps.check.outputs.registry }}/${{ secrets.REGISTRY_USER }}/${{ env.IMAGE_NAME }}:latest"
-          echo "Version: ${{ steps.check.outputs.registry }}/${{ secrets.REGISTRY_USER }}/${{ env.IMAGE_NAME }}:${{ steps.check.outputs.upstream_tag }}"
-          echo ""
-          echo "=== Registry API Test ==="
-          curl -sv -u "${{ secrets.REGISTRY_USER }}:${{ secrets.REGISTRY_TOKEN }}" \
-            "${{ vars.REGISTRY_URL }}/v2/${{ secrets.REGISTRY_USER }}/${{ env.IMAGE_NAME }}/tags/list" 2>&1 || true
-
-      - name: Docker Buildx einrichten
-        if: steps.check.outputs.should_build == 'true'
-        uses: docker/setup-buildx-action@v3
-
       - name: Docker Image bauen und pushen
         if: steps.check.outputs.should_build == 'true'
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          provenance: false
-          sbom: false
-          tags: |
-            ${{ steps.check.outputs.registry }}/${{ secrets.REGISTRY_USER }}/${{ env.IMAGE_NAME }}:latest
-            ${{ steps.check.outputs.registry }}/${{ secrets.REGISTRY_USER }}/${{ env.IMAGE_NAME }}:${{ steps.check.outputs.upstream_tag }}
-          labels: |
-            org.opencontainers.image.title=VDO.Ninja
-            org.opencontainers.image.description=Self-hosted VDO.Ninja - Free browser-based peer-to-peer video streaming
-            org.opencontainers.image.version=${{ steps.check.outputs.upstream_tag }}
-            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.upstream=https://github.com/steveseguin/vdo.ninja
-            org.opencontainers.image.licenses=AGPL-3.0
+        run: |
+          IMAGE_BASE="${{ steps.check.outputs.registry }}/${{ secrets.REGISTRY_USER }}/${{ env.IMAGE_NAME }}"
+          TAG_LATEST="${IMAGE_BASE}:latest"
+          TAG_VERSION="${IMAGE_BASE}:${{ steps.check.outputs.upstream_tag }}"
+
+          echo "Baue Docker Image..."
+          docker build \
+            --provenance=false \
+            --label "org.opencontainers.image.title=VDO.Ninja" \
+            --label "org.opencontainers.image.description=Self-hosted VDO.Ninja - Free browser-based peer-to-peer video streaming" \
+            --label "org.opencontainers.image.version=${{ steps.check.outputs.upstream_tag }}" \
+            --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" \
+            --label "org.opencontainers.image.upstream=https://github.com/steveseguin/vdo.ninja" \
+            --label "org.opencontainers.image.licenses=AGPL-3.0" \
+            -t "${TAG_LATEST}" \
+            -t "${TAG_VERSION}" \
+            .
+
+          echo "Pushe ${TAG_LATEST}..."
+          docker push "${TAG_LATEST}"
+          echo "Pushe ${TAG_VERSION}..."
+          docker push "${TAG_VERSION}"
 
       - name: Build-Zusammenfassung
         if: always()
