@@ -1,0 +1,10 @@
+.git
+.gitea
+.vdo-ninja-source
+README.md
+LICENSE
+CONTRIBUTING.md
+docker-compose.yml
+.ki-workspace
+*.md
+!vdo-ninja-source/**/*.md
