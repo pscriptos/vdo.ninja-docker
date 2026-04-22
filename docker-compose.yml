@@ -17,6 +17,6 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 172.19.76.0/25
+        - subnet: 172.19.76.0/24
           gateway: 172.19.76.1
           ip_range: 172.19.76.128/25
