@@ -4,6 +4,20 @@ Copyright © 2026 Patrick Asmus
 
 ---
 
+License scope
+
+This MIT License applies only to the Docker packaging and project files in
+this repository, such as the Dockerfile, docker-compose.yml, nginx
+configuration, workflow files, and documentation created for this project.
+
+The VDO.Ninja application included in Docker images built from this repository
+is not licensed under the MIT License. VDO.Ninja is provided by its upstream
+authors under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later).
+See the upstream project for its license and source code:
+https://github.com/steveseguin/vdo.ninja
+
+---
+
 Lizenzinhaber
 
 Name:    Patrick Asmus (scriptos)
