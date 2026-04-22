@@ -9,7 +9,7 @@ services:
       - "8080:80"
     networks:
       vdo_ninja_net:
-        ipv4_address: 172.19.76.130
+        ipv4_address: 172.19.76.10
 
 networks:
   vdo_ninja_net:
@@ -17,6 +17,6 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 172.19.76.128/25
-          gateway: 172.19.76.129
+        - subnet: 172.19.76.0/25
+          gateway: 172.19.76.1
           ip_range: 172.19.76.128/25
