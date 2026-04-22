@@ -154,14 +154,22 @@ docker pull git.techniverse.net/scriptos/vdo-ninja:v29.0
 Das Image kann auch lokal gebaut werden:
 
 ```bash
-# VDO.Ninja Quellcode klonen
-git clone --depth 1 https://github.com/steveseguin/vdo.ninja vdo-ninja-source
-
 # Docker Image bauen
 docker build -t vdo-ninja:local .
 
 # Container starten
 docker run -d -p 8080:80 --name vdo-ninja vdo-ninja:local
+```
+
+Der VDO.Ninja-Quellcode wird beim Build automatisch aus dem Upstream-Repository geladen. Ohne weitere Angaben wird der Default-Branch des Upstream-Repositories verwendet.
+
+Optional kann ein bestimmter Branch oder Tag gebaut werden:
+
+```bash
+docker build \
+  --build-arg VDO_NINJA_REF=v29.0 \
+  -t vdo-ninja:v29.0 \
+  .
 ```
 
 ---
