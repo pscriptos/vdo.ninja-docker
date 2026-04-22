@@ -47,13 +47,6 @@ Eine fertige `docker-compose.yml` liegt im Repository:
 docker compose up -d
 ```
 
-Die Compose-Datei kann das Image bei Bedarf direkt aus dem lokalen Repository bauen:
-
-```bash
-docker compose build
-docker compose up -d
-```
-
 Oder manuell erstellen:
 
 ```yaml
@@ -181,10 +174,10 @@ docker build \
   .
 ```
 
-Das mit `docker build` erzeugte lokale Image kann anschließend auch per Compose gestartet werden:
+Mit Compose geht das ebenfalls:
 
 ```bash
-VDO_NINJA_IMAGE=vdo-ninja:v29.0 docker compose up -d
+VDO_NINJA_REF=v29.0 VDO_NINJA_IMAGE=vdo-ninja:v29.0 docker compose build
 ```
 
 ---
