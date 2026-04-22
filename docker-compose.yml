@@ -1,6 +1,8 @@
 services:
   vdo-ninja:
-    image: git.techniverse.net/scriptos/vdo-ninja:latest
+    build:
+      context: .
+    image: ${VDO_NINJA_IMAGE:-git.techniverse.net/scriptos/vdo-ninja:latest}
     container_name: vdo-ninja
     restart: unless-stopped
     ports:
